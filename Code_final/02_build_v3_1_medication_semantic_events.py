@@ -17,9 +17,22 @@ import pandas as pd
 BASE = Path("/N/project/analgesia_perioperation")
 PROJECT_DIR = BASE / "projects/data_process_ZZ/MOVER/Intraop_medication_time_window_only_5_1_2026"
 
+def first_existing_path(*candidates: Path) -> Path:
+    for p in candidates:
+        if p.exists():
+            return p
+    return candidates[0]
+
 COHORT_FILE = BASE / "data/MOVER/processed/final_single_mrn_single_login_with_definable_intraop_time.csv"
-LAYER1_FILE = PROJECT_DIR / "Data/layer1_raw_extract_5_3_2026/intraop_medications_layer1_time_window_raw.csv"
-MAP_FILE = PROJECT_DIR / "Data/output/time_window_medications_ai_style_raw_formula_summary.csv"
+ARCHIVE_INTERMEDIATE_DIR = PROJECT_DIR / "Archive_5_16_2026/Data/Archive_intermediate_data_5_16_2026"
+LAYER1_FILE = first_existing_path(
+    PROJECT_DIR / "Data/layer1_raw_extract_5_3_2026/intraop_medications_layer1_time_window_raw.csv",
+    ARCHIVE_INTERMEDIATE_DIR / "layer1_raw_extract_5_3_2026/intraop_medications_layer1_time_window_raw.csv",
+)
+MAP_FILE = first_existing_path(
+    PROJECT_DIR / "Data/output/time_window_medications_ai_style_raw_formula_summary.csv",
+    ARCHIVE_INTERMEDIATE_DIR / "output/time_window_medications_ai_style_raw_formula_summary.csv",
+)
 
 OUT_DIR = PROJECT_DIR / "Data/v3_1_medication_semantic_5_4_2026"
 REPORT_DIR = PROJECT_DIR / "Reports/v3_1_medication_semantic_5_4_2026"

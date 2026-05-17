@@ -3,8 +3,24 @@ from pathlib import Path
 
 # Define paths
 BASE = Path("/N/project/analgesia_perioperation/projects/data_process_ZZ/MOVER/Intraop_medication_time_window_only_5_1_2026")
-CORE_WIDE_FILE = BASE / "Data/v4_1_2_medication_core_refined_5_4_2026/v4_1_model_minute_wide_core.csv"
-EXTENDED_WIDE_FILE = BASE / "Data/v5_extended_meds_refined_5_4_2026/v5_model_minute_wide_extended_core.csv"
+
+
+def first_existing_path(*candidates: Path) -> Path:
+    for p in candidates:
+        if p.exists():
+            return p
+    return candidates[0]
+
+
+ARCHIVE_INTERMEDIATE_DIR = BASE / "Archive_5_16_2026/Data/Archive_intermediate_data_5_16_2026"
+CORE_WIDE_FILE = first_existing_path(
+    BASE / "Data/v4_1_2_medication_core_refined_5_4_2026/v4_1_model_minute_wide_core.csv",
+    ARCHIVE_INTERMEDIATE_DIR / "v4_1_2_medication_core_refined_5_4_2026/v4_1_model_minute_wide_core.csv",
+)
+EXTENDED_WIDE_FILE = first_existing_path(
+    BASE / "Data/v5_extended_meds_refined_5_4_2026/v5_model_minute_wide_extended_core.csv",
+    ARCHIVE_INTERMEDIATE_DIR / "v5_extended_meds_refined_5_4_2026/v5_model_minute_wide_extended_core.csv",
+)
 
 OUT_DIR = BASE / "Data/v6_merged_final_wide_5_4_2026"
 OUT_FILE = OUT_DIR / "v6_model_minute_wide_all_drugs.csv"
