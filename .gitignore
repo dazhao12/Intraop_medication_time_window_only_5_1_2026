@@ -1,0 +1,38 @@
+# This repository is code-only for intraoperative medication extraction.
+# Do not upload data, QC outputs, archives, or generated artifacts.
+
+# Ignore everything at root by default
+/*
+
+# Keep gitignore and final code folder
+!/.gitignore
+!/Code_final/
+!/Code_final/**/*.py
+!/Code_final/**/*.md
+
+# Always exclude data / archive / generated outputs
+/Data_final/
+/Archive_5_16_2026/
+*.csv
+*.tsv
+*.parquet
+*.feather
+*.rds
+*.RDS
+*.xlsx
+*.xls
+*.json
+*.jsonl
+*.pkl
+*.pickle
+
+# Python cache / runtime artifacts
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Logs and temporary files
+*.log
+*.tmp
+.DS_Store
